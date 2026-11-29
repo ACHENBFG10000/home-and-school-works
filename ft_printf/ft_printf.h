@@ -6,7 +6,7 @@
 /*   By: achen <achen@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 12:33:09 by achen             #+#    #+#             */
-/*   Updated: 2026/11/27 16:15:41 by achen            ###   ########.fr       */
+/*   Updated: 2026/11/29 14:20:48 by achen            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,6 @@
 # include "libft/libft.h"
 # include <stdarg.h>
 
-int	ft_printf(const char *str, ...);
+int	ft_printf(const char *format, ...);
 
 #endif
