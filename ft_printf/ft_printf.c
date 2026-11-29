@@ -6,7 +6,7 @@
 /*   By: achen <achen@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 12:49:49 by achen             #+#    #+#             */
-/*   Updated: 2026/11/29 17:55:51 by achen            ###   ########.fr       */
+/*   Updated: 2026/11/29 18:04:26 by achen            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,14 @@ size_t	to_check(char *format, va_list args_p)
 	if (*format == 'p')
 		return (print_point(va_arg(args_p, void *)));
 	if (*format == 'd')
+		return (print_decimal(va_arg(args_p, int)));
+	if (*format == 'i')
 		return (print_int(va_arg(args_p, int)));
+	if (*format == 'u')
+		return (print_udecimal(va_arg(args_p, )));
+	if (*format == 'x')
+		return (print_hdecimal(va_arg(args_p, )));
+	if (*format == 'X')
 }
 
 int	ft_printf(const char *format, ...)
