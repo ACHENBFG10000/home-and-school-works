@@ -1,20 +1,27 @@
-NAME := libftprintf.a
-CC_FLAG := cc -Wall -Wextra -Werror
-FILES :=
-OBJS := $(FILES:.c=.o)
-LIBFT := libft.a
+NAME	:= libftprintf.a
+CC_FLAG	:= cc -Wall -Wextra -Werror
+RM		:= rm -f
+FILES	:= ft_printf.c
+OBJS	:= $(FILES:.c=.o)
 
 all: $(NAME)
 
-NAME: $(LIBFT)
-
-LIBFT: $(MAKE) -C ./libft
+$(NAME): $(OBJS)
+	$(MAKE) -C ./libft
+	cp libft/libft.a $(NAME)
 
 %.o:%.c
-	$(CC_FLAG) -C $< -o $@
+	$(CC_FLAG) -c $< -o $@
 
-clean: $(MAKE) clean -C ./libft
+clean:
+	$(RM) *.o
+	$(MAKE) clean -C ./libft
 
-fclean: $(MAKE) fclean -C ./libft
+fclean: clean
+	$(RM) $(NAME)
+	$(MAKE) fclean -C ./libft
 
-re: $(MAKE) re -C ./libft
+re: fclean all
+	$(MAKE) re -C ./libft
+
+.PHONY: all clean fclean re
