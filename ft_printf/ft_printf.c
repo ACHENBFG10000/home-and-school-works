@@ -6,7 +6,7 @@
 /*   By: achen <achen@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 12:49:49 by achen             #+#    #+#             */
-/*   Updated: 2026/11/29 18:04:26 by achen            ###   ########.fr       */
+/*   Updated: 2026/11/30 12:50:55 by achen            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,16 +22,16 @@ size_t	to_check(char *format, va_list args_p)
 	if (*format == 's')
 		return (print_str(va_arg(args_p, char *)));
 	if (*format == 'p')
-		return (print_point(va_arg(args_p, void *)));
-	if (*format == 'd')
-		return (print_decimal(va_arg(args_p, int)));
-	if (*format == 'i')
+		return (print_ptr(va_arg(args_p, void *)));
+	if (*format == 'd' || *format == 'i')
 		return (print_int(va_arg(args_p, int)));
 	if (*format == 'u')
-		return (print_udecimal(va_arg(args_p, )));
+		return (print_unsigned(va_arg(args_p, unsigned int)));
 	if (*format == 'x')
-		return (print_hdecimal(va_arg(args_p, )));
+		return (print_hex(va_arg(args_p, unsigned int)));
 	if (*format == 'X')
+		return (print_Hex(va_arg(args_p, unsigned int)));
+	return (0);
 }
 
 int	ft_printf(const char *format, ...)
@@ -49,8 +49,8 @@ int	ft_printf(const char *format, ...)
 	{
 		if (format[format_i] == '%')
 		{
-			to_check(&format[format_i], args_p);
-			
+			count += to_check(&format[format_i], args_p);
+			format_i += 2;
 		}
 		count += write(1, &format[format_i], 1);
 		format_i += 1;

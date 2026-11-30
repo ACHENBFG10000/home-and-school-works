@@ -9,6 +9,7 @@ all: $(NAME)
 $(NAME): $(OBJS)
 	$(MAKE) -C ./libft
 	cp libft/libft.a $(NAME)
+	ar rs $(NAME) $(OBJS)
 
 %.o:%.c
 	$(CC_FLAG) -c $< -o $@

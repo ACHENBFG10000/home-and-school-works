@@ -60,3 +60,5 @@ clean:
 
 fclean: clean
 	rm -f $(NAME)
+
+.PHONY: all re clean fclean
