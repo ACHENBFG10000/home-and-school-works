@@ -1,7 +1,12 @@
 NAME	:= libftprintf.a
 CC_FLAG	:= cc -Wall -Wextra -Werror
 RM		:= rm -f
-FILES	:= ft_printf.c
+FILES	:= ft_printf.c\
+print_nbr.c\
+print_str.c\
+print_int.c\
+print_un_int.c\
+print_hex.c
 OBJS	:= $(FILES:.c=.o)
 
 all: $(NAME)

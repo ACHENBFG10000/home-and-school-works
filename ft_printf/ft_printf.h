@@ -6,7 +6,7 @@
 /*   By: achen <achen@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 12:33:09 by achen             #+#    #+#             */
-/*   Updated: 2026/11/29 16:01:05 by achen            ###   ########.fr       */
+/*   Updated: 2026/11/30 15:43:37 by achen            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,5 +18,10 @@
 # include <stdarg.h>
 
 int	ft_printf(const char *format, ...);
+int	print_str(char *str);
+int	print_ptr(void *ptr);
+int	print_int(int nbr);
+int	print_un_int(unsigned int nbr);
+int	print_hex(unsigned int hex, int n);
 
 #endif
