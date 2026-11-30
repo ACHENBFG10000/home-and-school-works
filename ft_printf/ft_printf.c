@@ -6,13 +6,13 @@
 /*   By: achen <achen@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 12:49:49 by achen             #+#    #+#             */
-/*   Updated: 2026/11/30 12:50:55 by achen            ###   ########.fr       */
+/*   Updated: 2026/11/30 13:11:12 by achen            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-size_t	to_check(char *format, va_list args_p)
+size_t	check_type(char *format, va_list args_p)
 {
 	format += 1;
 	if (*format == '%')
@@ -28,9 +28,9 @@ size_t	to_check(char *format, va_list args_p)
 	if (*format == 'u')
 		return (print_unsigned(va_arg(args_p, unsigned int)));
 	if (*format == 'x')
-		return (print_hex(va_arg(args_p, unsigned int)));
+		return (print_hex(va_arg(args_p, unsigned int), 0));
 	if (*format == 'X')
-		return (print_Hex(va_arg(args_p, unsigned int)));
+		return (print_hex(va_arg(args_p, unsigned int), 1));
 	return (0);
 }
 
@@ -49,10 +49,11 @@ int	ft_printf(const char *format, ...)
 	{
 		if (format[format_i] == '%')
 		{
-			count += to_check(&format[format_i], args_p);
-			format_i += 2;
+			count += check_type(&format[format_i], args_p);
+			format_i += 1;
 		}
-		count += write(1, &format[format_i], 1);
+		else
+			count += write(1, &format[format_i], 1);
 		format_i += 1;
 	}
 	va_end(args_p);
