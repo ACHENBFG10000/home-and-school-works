@@ -10,30 +10,24 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../ft_printf.h"
+#include "ft_printf.h"
 
-int	print_hex(unsigned int hex, int n)
+int	print_hex(unsigned int hex, int case)
 {
-	int				count;
+	unsigned int	count;
+	unsigned int	i;
+	unsigned char	*byte;
+	const char		*hexdecimal;
 
+	hexdecimal = "0123456789abcdef";
+	byte = (unsigned char *)hex;
+	i = 0;
 	count = 0;
-	if (hex > 16)
+	while (i < 8)
 	{
-		count += print_hex(hex / 16, n);
-	}
-	hex %= 16;
-	if (hex > 9)
-	{
-		if (n == 0)
-			hex -= (9 + 'A');
-		else
-			hex -= (9 + 'a');
-		count += write(1, &hex, 1);
-	}
-	else
-	{
-		hex += '0';
-		count += write(1, &hex, 1);
+		count += write(1, hexdecimal[byte[i] / 16], 1);
+		count += write(1, hexdecimal[byte[i] % 16], 1);
+		i += 1;
 	}
 	return (count);
 }

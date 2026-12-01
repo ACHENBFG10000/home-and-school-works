@@ -22,6 +22,6 @@ int	print_str(char *str);
 int	print_ptr(void *ptr);
 int	print_int(int nbr);
 int	print_un_int(unsigned int nbr);
-int	print_hex(unsigned int hex, int n);
+int	print_hex(unsigned int hex, int case);
 
 #endif
