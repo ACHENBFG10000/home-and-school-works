@@ -3,6 +3,9 @@
 
 int main()
 {
-	printf("%d", printf("%p", NULL));
+	char	*p;
+
+	p = 0x1;
+	printf("%d", printf("%p", p));
 	return (0);
 }
