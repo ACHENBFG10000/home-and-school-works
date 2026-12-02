@@ -6,7 +6,7 @@
 /*   By: achen <achen@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:15:42 by achen             #+#    #+#             */
-/*   Updated: 2026/12/02 13:29:45 by achen            ###   ########.fr       */
+/*   Updated: 2026/12/02 15:13:13 by achen            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ int	print_hex(unsigned int hex, char type)
 	while (hex > 0)
 	{
 		put[i] = hexdecimal[hex % 16];
-		hex	/= 16;
+		hex	>>= 4;
 		i -= 1;
 	}
 	i += 1;

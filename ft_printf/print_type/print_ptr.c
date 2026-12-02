@@ -6,13 +6,16 @@
 /*   By: achen <achen@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:15:42 by achen             #+#    #+#             */
-/*   Updated: 2026/11/30 15:55:00 by achen            ###   ########.fr       */
+/*   Updated: 2026/12/02 16:03:23 by achen            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "../ft_printf.h"
 
 int	print_ptr(void *ptr)
 {
-	
+	if (!ptr)
+		return (write(1, "(nil)", 5));
+	ft_putstr_fd("0x", 1);
+	return (print_hex(ptr, 'x') + 2);
 }
