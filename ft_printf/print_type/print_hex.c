@@ -6,38 +6,48 @@
 /*   By: achen <achen@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:15:42 by achen             #+#    #+#             */
-/*   Updated: 2026/11/30 17:30:20 by achen            ###   ########.fr       */
+/*   Updated: 2026/12/02 13:29:45 by achen            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_printf.h"
+#include "../ft_printf.h"
 
-int	print_hex(unsigned int hex, int case)
+int	print_hex(unsigned int hex, char type)
 {
-	unsigned int	count;
+	char			put[9];
 	unsigned int	i;
-	unsigned char	*byte;
 	const char		*hexdecimal;
 
-	hexdecimal = "0123456789abcdef";
-	byte = (unsigned char *)hex;
-	i = 0;
-	count = 0;
-	while (i < 8)
+	if (hex == 0)
 	{
-		count += write(1, hexdecimal[byte[i] / 16], 1);
-		count += write(1, hexdecimal[byte[i] % 16], 1);
-		i += 1;
+		ft_putchar_fd('0', 1);
+		return (1);
 	}
-	return (count);
+	i = 7;
+	ft_bzero(put, 9);
+	if (type == 'x')
+		hexdecimal = "0123456789abcdef";
+	else
+		hexdecimal = "0123456789ABCDEF";
+	while (hex > 0)
+	{
+		put[i] = hexdecimal[hex % 16];
+		hex	/= 16;
+		i -= 1;
+	}
+	i += 1;
+	ft_putstr_fd(&put[i], 1);
+	return (ft_strlen(&put[i]));
 }
 
+/*
 #include <stdio.h>
 
 int	main(void)
 {
 	unsigned int	hex;
-	hex = 10;
-	printf("%x\n", hex);
-	ptint_hex(hex, 0);
+	hex = 0;
+	printf(" - %d\n", printf("%X", hex));
+	printf(" - %d", print_hex(hex, 'X'));
 }
+*/

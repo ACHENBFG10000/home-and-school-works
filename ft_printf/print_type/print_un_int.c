@@ -6,11 +6,11 @@
 /*   By: achen <achen@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:15:42 by achen             #+#    #+#             */
-/*   Updated: 2026/11/30 15:53:24 by achen            ###   ########.fr       */
+/*   Updated: 2026/12/02 13:41:26 by achen            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_printf.h"
+#include "../ft_printf.h"
 
 int	printf_un_int(unsigned int nbr)
 {

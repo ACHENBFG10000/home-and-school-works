@@ -2,11 +2,10 @@ NAME	:= libftprintf.a
 CC_FLAG	:= cc -Wall -Wextra -Werror
 RM		:= rm -f
 FILES	:= ft_printf.c\
-print_nbr.c\
-print_str.c\
-print_int.c\
-print_un_int.c\
-print_hex.c
+print_type/print_str.c\
+print_type/print_int.c\
+print_type/print_un_int.c\
+print_type/print_hex.c
 OBJS	:= $(FILES:.c=.o)
 
 all: $(NAME)
@@ -20,7 +19,7 @@ $(NAME): $(OBJS)
 	$(CC_FLAG) -c $< -o $@
 
 clean:
-	$(RM) *.o
+	$(RM) $(OBJS)
 	$(MAKE) clean -C ./libft
 
 fclean: clean

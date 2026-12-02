@@ -6,13 +6,13 @@
 /*   By: achen <achen@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 12:49:49 by achen             #+#    #+#             */
-/*   Updated: 2026/11/30 15:35:28 by achen            ###   ########.fr       */
+/*   Updated: 2026/12/02 13:36:44 by achen            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int	check_type(char *format, va_list args_p)
+static int	check_type(const char *format, va_list args_p)
 {
 	format += 1;
 	if (*format == '%')
@@ -27,10 +27,8 @@ int	check_type(char *format, va_list args_p)
 		return (print_int(va_arg(args_p, int)));
 	if (*format == 'u')
 		return (print_un_int(va_arg(args_p, unsigned int)));
-	if (*format == 'x')
-		return (print_hex(va_arg(args_p, unsigned int), 0));
-	if (*format == 'X')
-		return (print_hex(va_arg(args_p, unsigned int), 1));
+	if (*format == 'x' || *format == 'X')
+		return (print_hex(va_arg(args_p, unsigned int), *format));
 	return (0);
 }
 
