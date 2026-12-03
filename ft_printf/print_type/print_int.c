@@ -12,21 +12,53 @@
 
 #include "../ft_printf.h"
 
+static int	put_nbr(unsigned int nbr)
+{
+	unsigned int	i;
+	int				count;
+	char			*dec;
+	char			str[11];
+
+	i = 9;
+	count = 0;
+	ft_bzero(str, 11);
+	dec = "0123456789";
+	while (i >= 0 && nbr > 0)
+	{
+		str[i] = dec[nbr % 10];
+		nbr /= 10;
+		i -= 1;
+	}
+	i += 1;
+	while (str[i] != '\0')
+	{
+		if (write(1, str[i], 1) < 0)
+			return (-1);
+		else
+			count += 1;
+	}
+	return (count);
+}
+
 int	print_int(int nbr)
 {
-	int	count;
+	int				count;
+	unsigned int	n;
+	char			str[12];
 
-	count = 0;
-	ft_putnbr_fd(nbr, 1);
 	if (nbr == 0)
-		return (1);
+		return (write(1, "0", 1));
+	count = 0;
 	if (nbr < 0)
-		count += 1;
-	while (nbr != 0)
 	{
-		nbr /= 10;
-		count += 1;
+		if (write(1, "-", 1) < 0)
+			return (-1);
+		else
+			count += 1;
+		count += put_nbr((unsigned int)-nbr);
 	}
+	else
+		count += put_nbr((unsigned int)nbr);
 	return (count);
 }
 
