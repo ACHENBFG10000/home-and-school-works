@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_printf.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jorgferr <jorgferr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: achen <achen@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 10:25:14 by jorgferr          #+#    #+#             */
-/*   Updated: 2026/11/18 12:24:49 by jorgferr         ###   ########.fr       */
+/*   Updated: 2026/12/03 15:44:37 by achen            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,10 +62,4 @@ int	ft_printf(const char *format, ...)
 	}
 	va_end(args);
 	return (j);
-}
-
-
-int main()
-{
-	ft_printf("%d %s",43, "hello");
 }
