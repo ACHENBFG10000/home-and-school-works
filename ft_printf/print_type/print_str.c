@@ -6,14 +6,14 @@
 /*   By: achen <achen@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:15:42 by achen             #+#    #+#             */
-/*   Updated: 2026/12/02 13:40:19 by achen            ###   ########.fr       */
+/*   Updated: 2026/12/03 15:01:25 by achen            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../ft_printf.h"
 
-int	print_str(char *str)
+int	print_str(const char *str)
 {
-	ft_putstr_fd(str, 1);
+	ft_putstr_fd((char *)str, 1);
 	return (ft_strlen(str));
 }
