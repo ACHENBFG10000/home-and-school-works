@@ -4,7 +4,7 @@ RM		:= rm -f
 FILES	:= ft_printf.c\
 print_type/print_str.c\
 print_type/print_int.c\
-print_type/print_un_int.c\
+print_type/print_uint.c\
 print_type/print_hex.c\
 print_type/print_ptr.c
 OBJS	:= $(FILES:.c=.o)
