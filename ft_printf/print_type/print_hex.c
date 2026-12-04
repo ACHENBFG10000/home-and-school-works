@@ -6,7 +6,7 @@
 /*   By: achen <achen@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:15:42 by achen             #+#    #+#             */
-/*   Updated: 2026/12/04 14:03:33 by achen            ###   ########.fr       */
+/*   Updated: 2026/12/04 19:17:57 by achen            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,10 +19,7 @@ int	print_hex(unsigned int hex, char type)
 	const char		*hexdecimal;
 
 	if (hex == 0)
-	{
-		ft_putchar_fd('0', 1);
-		return (1);
-	}
+		return (write(1, "0", 1));
 	i = 7;
 	ft_bzero(put, 9);
 	if (type == 'x')

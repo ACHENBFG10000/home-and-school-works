@@ -6,7 +6,7 @@
 /*   By: achen <achen@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:15:42 by achen             #+#    #+#             */
-/*   Updated: 2026/12/04 14:08:29 by achen            ###   ########.fr       */
+/*   Updated: 2026/12/04 19:14:10 by achen            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ static int	printf_ptr_hex(unsigned long int hex)
 int	print_ptr(const void *ptr)
 {
 	if (ptr == NULL)
-		return (write(1, "(nil)", 5));
+		return (print_str("(nil)"));
 	ft_putstr_fd("0x", 1);
 	return (printf_ptr_hex((unsigned long int)ptr) + 2);
 }

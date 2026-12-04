@@ -3,7 +3,7 @@
 # ft_printf
 
 ## Description
-**ft_printf** is project of the 42 Common Core on the level . ```-Wall -Wextra -Werror```.
+**ft_printf** is project of the 42 Common Core on the Rank 01. All ob ```-Wall -Wextra -Werror```.
 
 
 ## Instructions
@@ -24,7 +24,7 @@
 
 3. You can use `make clean` command to clean that files end with `.o`, because after we don't need.
 
-4. To use this library, you need write header `#include "libftprintf.h"` in your C project and when compile your C project must write `libftprintf.a` back of your C programe.
+4. To use this library, you need write header `#include "ft_printf.h"` in your C project and when compile your C project must write `libftprintf.a` back of your C programe.
 
 Example:
 ```sh
@@ -36,6 +36,7 @@ cc -Wall -Wextra -Werror project.c libftprintf.a
 
 | Type | Description |
 | :---- | :---- |
+| `int ft_print(const char *format, ...);` |  |
 | `%c` | Prints a single character. |
 | `%s` | Prints a string (as defined by the common C convention). |
 | `%p` | The void * pointer argument has to be printed in hexadecimal format. |
