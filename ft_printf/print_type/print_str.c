@@ -6,7 +6,7 @@
 /*   By: achen <achen@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:15:42 by achen             #+#    #+#             */
-/*   Updated: 2026/12/03 15:01:25 by achen            ###   ########.fr       */
+/*   Updated: 2026/12/04 14:09:26 by achen            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,16 @@
 
 int	print_str(const char *str)
 {
-	ft_putstr_fd((char *)str, 1);
-	return (ft_strlen(str));
+	int	count;
+
+	count = 0;
+	while (*str != '\0')
+	{
+		if (write(1, str, 1) < 0)
+			return (-1);
+		else
+			count += 1;
+		str += 1;
+	}
+	return (count);
 }

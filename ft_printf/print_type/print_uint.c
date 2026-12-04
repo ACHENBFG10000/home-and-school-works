@@ -6,7 +6,7 @@
 /*   By: achen <achen@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:15:42 by achen             #+#    #+#             */
-/*   Updated: 2026/12/03 15:25:12 by achen            ###   ########.fr       */
+/*   Updated: 2026/12/04 14:07:45 by achen            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,17 +14,23 @@
 
 int	print_uint(unsigned int nbr)
 {
-	int	count;
+	int		i;
+	char	str[11];
+	char	*dec;
 
-	count = 1;
-	if (nbr > 9)
+	if (nbr == 0)
+		return (write(1, "0", 1));
+	ft_bzero(str, 11);
+	dec = "0123456789";
+	i = 9;
+	while (i >= 0 && nbr > 0)
 	{
-		count += print_uint(nbr / 10);
+		str[i] = dec[nbr % 10];
+		nbr /= 10;
+		i -= 1;
 	}
-	nbr %= 10;
-	nbr += '0';
-	write(1, &nbr, 1);
-	return (count);
+	i += 1;
+	return (print_str(&str[i]));
 }
 
 /*

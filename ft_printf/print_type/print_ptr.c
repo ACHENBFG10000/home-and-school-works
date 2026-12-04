@@ -6,7 +6,7 @@
 /*   By: achen <achen@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:15:42 by achen             #+#    #+#             */
-/*   Updated: 2026/12/03 14:53:35 by achen            ###   ########.fr       */
+/*   Updated: 2026/12/04 14:08:29 by achen            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,9 @@
 
 static int	printf_ptr_hex(unsigned long int hex)
 {
+	unsigned int	i;
 	char			put[13];
 	char			*hexdec;
-	unsigned int	i;
 
 	i = 11;
 	ft_bzero(put, 13);
@@ -28,8 +28,7 @@ static int	printf_ptr_hex(unsigned long int hex)
 		i -= 1;
 	}
 	i += 1;
-	ft_putstr_fd(&put[i], 1);
-	return (ft_strlen(&put[i]));
+	return (print_str(&put[i]));
 }
 
 int	print_ptr(const void *ptr)

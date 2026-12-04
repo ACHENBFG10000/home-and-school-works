@@ -6,27 +6,11 @@
 /*   By: achen <achen@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:15:42 by achen             #+#    #+#             */
-/*   Updated: 2026/12/03 16:15:02 by achen            ###   ########.fr       */
+/*   Updated: 2026/12/04 14:03:33 by achen            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../ft_printf.h"
-
-static int	put_str(const char *str)
-{
-	int	count;
-
-	count = 0;
-	while (*str != '\0')
-	{
-		if (write(1, str, 1) > 0)
-			count += 1;
-		else
-			return (-1);
-		str += 1;
-	}
-	return (count);
-}
 
 int	print_hex(unsigned int hex, char type)
 {
@@ -52,7 +36,7 @@ int	print_hex(unsigned int hex, char type)
 		i -= 1;
 	}
 	i += 1;
-	return (put_str(&put[i]));
+	return (print_str(&put[i]));
 }
 
 /*
