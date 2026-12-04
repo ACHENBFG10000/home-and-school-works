@@ -3,7 +3,7 @@
 # ft_printf
 
 ## Description
-**ft_printf** is project of the 42 Common Core. ```-Wall -Wextra -Werror```.
+**ft_printf** is project of the 42 Common Core on the level . ```-Wall -Wextra -Werror```.
 
 
 ## Instructions
@@ -11,9 +11,9 @@
 ### Features
 | Command       | Description |
 | :---- | :---- |
-| `make`        | Compiles the functions for to `.o` and creates `libft.a` |
+| `make`        | Compiles the functions for to `.o` and creates `libftprintf.a` |
 | `make clean`  | Removes all `.o` object files.|
-| `make fclean` | Removes all `.o` object files and `libft.a` library. |
+| `make fclean` | Removes all `.o` object files and `libftprintf.a` library. |
 | `make re`     | Runs `fclean` followed by `all` (`make`) |
 
 ### Steps to Use
