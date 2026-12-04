@@ -6,7 +6,7 @@
 /*   By: achen <achen@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 12:49:49 by achen             #+#    #+#             */
-/*   Updated: 2026/12/04 14:43:23 by achen            ###   ########.fr       */
+/*   Updated: 2026/12/04 18:14:16 by achen            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,25 +34,23 @@ static int	check_type(const char *format, va_list args_p)
 int	ft_printf(const char *format, ...)
 {
 	va_list	args_p;
-	size_t	i;
 	int		count;
 
 	if (!format)
 		return (-1);
 	va_start(args_p, format);
-	i = 0;
 	count = 0;
-	while (format[i] != '\0')
+	while (*format != '\0')
 	{
-		if (format[i] == '%' && format[i + 1])
+		if (*format == '%' && format + 1)
 		{
-			count += check_type(&format[i + 1], args_p);
-			i += 2;
+			count += check_type(format + 1, args_p);
+			format += 2;
 		}
 		else
 		{
-			count += write(1, &format[i], 1);
-			i += 1;
+			count += write(1, format, 1);
+			format += 1;
 		}
 	}
 	va_end(args_p);
