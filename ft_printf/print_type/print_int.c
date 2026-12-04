@@ -6,7 +6,7 @@
 /*   By: achen <achen@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:15:42 by achen             #+#    #+#             */
-/*   Updated: 2026/12/04 14:13:02 by achen            ###   ########.fr       */
+/*   Updated: 2026/12/04 14:28:27 by achen            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,8 @@ static int	put_nbr(unsigned int nbr)
 
 int	print_int(int nbr)
 {
-	int				count;
+	int	count;
+	int	cache;
 
 	if (nbr == 0)
 		return (write(1, "0", 1));
@@ -44,10 +45,18 @@ int	print_int(int nbr)
 			return (-1);
 		else
 			count += 1;
-		count += put_nbr((unsigned int)-nbr);
+		cache = put_nbr((unsigned int)-nbr);
+		if (cache < 0)
+			return (-1);
+		count += cache;
 	}
 	else
-		count += put_nbr((unsigned int)nbr);
+	{
+		cache = put_nbr((unsigned int)nbr);
+		if (cache < 0)
+			return (-1);
+		count += cache;
+	}
 	return (count);
 }
 
