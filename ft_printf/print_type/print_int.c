@@ -6,7 +6,7 @@
 /*   By: achen <achen@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:15:42 by achen             #+#    #+#             */
-/*   Updated: 2026/12/04 14:28:27 by achen            ###   ########.fr       */
+/*   Updated: 2026/12/04 14:41:25 by achen            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,9 @@
 
 static int	put_nbr(unsigned int nbr)
 {
-	unsigned int	i;
-	char			*dec;
-	char			str[11];
+	int		i;
+	char	*dec;
+	char	str[11];
 
 	i = 9;
 	ft_bzero(str, 11);
