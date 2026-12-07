@@ -3,7 +3,7 @@
 # ft_printf
 
 ## Description
-**ft_printf** is project of the 42 Common Core on the Rank 01. All ob ```-Wall -Wextra -Werror```.
+**ft_printf** is project of the 42 Common Core on the Rank 01. This exercise have to recode the printf() and can use function from libft. All of object can compiles with flag `-Wall -Wextra -Werror`, using `cc`.
 
 
 ## Instructions
@@ -24,7 +24,14 @@
 
 3. You can use `make clean` command to clean that files end with `.o`, because after we don't need.
 
-4. To use this library, you need write header `#include "ft_printf.h"` in your C project and when compile your C project must write `libftprintf.a` back of your C programe.
+4. To use this library, you need to include the header #include "ft_printf.h" in your C project. If the compiler can't find this header, you must specify the path (or file path) to it.
+
+Example:
+```cc
+#include "../ft_printf/ft_printf.h"
+```
+
+5. When compile your C project must write `libftprintf.a` back of your C programe.
 
 Example:
 ```sh
@@ -34,9 +41,12 @@ cc -Wall -Wextra -Werror project.c libftprintf.a
 
 ## Description of the library
 
-| Type | Description |
+| Type | Description | Return |
+| :---- | :---- | :---- |
+| `int ft_print(const char *format, ...);` | ft_printf accept the formats text and writes it to standard output. It takes a format string containing plain text and % placeholders (format specifiers) along with matching values to insert into those spots. | If  the given argument doesn't work for the given format (like when you try to convert a number like 3.141592 to an integer), printf prints  an error, to stderr. printf will then also return non-zero, but will still try to print as much as it can.
+
+| FORMAT SPECIFIERS | Description |
 | :---- | :---- |
-| `int ft_print(const char *format, ...);` |  |
 | `%c` | Prints a single character. |
 | `%s` | Prints a string (as defined by the common C convention). |
 | `%p` | The void * pointer argument has to be printed in hexadecimal format. |
@@ -47,10 +57,13 @@ cc -Wall -Wextra -Werror project.c libftprintf.a
 | `%X` |  Prints a number in hexadecimal (base 16) uppercase format. |
 | `%%` | Prints a percent sign. |
 
+Example:
+```cc
+ft_printf("The %s have %d years old", name, age);
+```
 ## Resources
 ### Documents
 - Manual of Linux.
-- [runoob.com](https://www.runoob.com/)
 
 ### Test tool
 
