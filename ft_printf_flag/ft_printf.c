@@ -6,11 +6,12 @@
 /*   By: achen <achen@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 12:49:49 by achen             #+#    #+#             */
-/*   Updated: 2026/12/07 13:09:50 by achen            ###   ########.fr       */
+/*   Updated: 2026/12/07 17:46:46 by achen            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
+
 
 static int	check_type(const char *format, va_list args_p)
 {
@@ -31,6 +32,19 @@ static int	check_type(const char *format, va_list args_p)
 	return (0);
 }
 
+static int	check(char **format, va_list args_p)
+{
+	int	count;
+	
+	if (**format == '-')
+	if (**format == '0')
+	if (**format == '.')
+	if (**format == '#')
+	if (**format == ' ')
+	if (**format == '+')
+	return (count);
+}
+
 int	ft_printf(const char *format, ...)
 {
 	va_list	args_p;
@@ -44,8 +58,7 @@ int	ft_printf(const char *format, ...)
 	{
 		if (*format == '%' && format + 1)
 		{
-			count += check_type(format + 1, args_p);
-			format += 2;
+			count += check(&format + 1, args_p);
 		}
 		else
 		{
