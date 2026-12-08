@@ -6,7 +6,7 @@
 /*   By: achen <achen@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 12:33:09 by achen             #+#    #+#             */
-/*   Updated: 2026/12/07 16:26:47 by achen            ###   ########.fr       */
+/*   Updated: 2026/12/08 16:39:54 by achen            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,18 @@
 # include <unistd.h>
 # include <stdarg.h>
 
+typedef struct s_flag
+{
+	int		minus;
+	int		zero;
+	int		dot;
+	char	hashtag;
+	char	space;
+	char	plus;
+}			t_flag;
+
 int	ft_printf(const char *format, ...);
+int	check_flag(char *format, t_flag *flag);
 int	print_str(const char *str);
 int	convert_chr(char c);
 int	convert_ptr(const void *ptr);

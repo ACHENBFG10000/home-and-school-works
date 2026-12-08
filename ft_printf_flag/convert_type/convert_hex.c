@@ -6,7 +6,7 @@
 /*   By: achen <achen@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:15:42 by achen             #+#    #+#             */
-/*   Updated: 2026/12/07 16:11:46 by achen            ###   ########.fr       */
+/*   Updated: 2026/12/08 12:51:19 by achen            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ static char	*convert_to_str(unsigned int hex, int type)
 	char			cache[9];
 	char			*str;
 	const char		*hexdecimal;
-	
+
 	i = 7;
 	ft_bzero(cache, 9);
 	if (type == 'x')

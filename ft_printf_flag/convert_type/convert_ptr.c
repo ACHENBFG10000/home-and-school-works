@@ -6,7 +6,7 @@
 /*   By: achen <achen@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:15:42 by achen             #+#    #+#             */
-/*   Updated: 2026/12/07 16:19:27 by achen            ###   ########.fr       */
+/*   Updated: 2026/12/08 14:39:20 by achen            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,16 +31,15 @@ static char	*convert_to_str(unsigned long int hex)
 	}
 	i += 1;
 	len = ft_strlen(cache[i]);
-	str = ft_calloc(len + 3, sizeof(char));
-	ft_strlcpy(str, "0x", len + 1);
-	ft_strlcat(str, &cache[i], len + 1);
+	str = ft_calloc(len + 1, sizeof(char));
+	ft_strlcpy(str, &cache[i], len + 1);
 	return (print_str(&cache[i]));
 }
 
 char	*convert_ptr(const void *ptr)
 {
 	char	*str;
-	
+
 	if (ptr == NULL)
 	{
 		str = ft_calloc(6, sizeof(char));
