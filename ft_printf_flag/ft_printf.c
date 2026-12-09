@@ -6,7 +6,7 @@
 /*   By: achen <achen@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 12:49:49 by achen             #+#    #+#             */
-/*   Updated: 2026/12/09 13:48:02 by achen            ###   ########.fr       */
+/*   Updated: 2026/12/09 16:30:26 by achen            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,9 +32,18 @@ static char	*check_type(const char *format, va_list args_p)
 	return (0);
 }
 
-static int	put_all(char *str, t_flag *flag)
+static int	print_arg(char *str, t_flag *flag)
 {
-	
+	int	count;
+
+	count = 0;
+	count += minus(flag->minus);
+	count += spase(flag->space);
+	count += hashtag(flag->hashtag);
+	count += dot(flag->dot);
+	count += print_str(str);
+	count += back_zero(flag->zero);
+	return (count);
 }
 
 static int	arrange(char *format, t_flag *flag, va_list arg)
@@ -44,16 +53,19 @@ static int	arrange(char *format, t_flag *flag, va_list arg)
 
 	str = check_type(format, arg);
 	len = ft_strlen(str);
-	if (*format != 'd' || *format != 'i')
+	if ((*format != 'd' && *format != 'i')
+		|| ((flag->plus == 1 || flag->space == 1) && str[0] == '-'))
 	{
 		flag->space = 0;
 		flag->plus = 0;
 	}
-	if (*format != 'x' || *format != 'X')
+	if (*format != 'x' && *format != 'X')
 		flag->hashtag = 0;
+	if (*format == 'X' && flag->hashtag == 1)
+		flag->hashtag = 'X';
 	if (*format == 'c')
 		flag->dot = 0;
-	return (put_all(str, flag));
+	return (print_arg(str, flag));
 }
 
 int	ft_printf(const char *format, ...)
@@ -72,6 +84,7 @@ int	ft_printf(const char *format, ...)
 		{
 			format += check_flag(format + 1, &flag);
 			count += arrange(format, &flag, args_p);
+			format += 1;
 		}
 		else
 		{
