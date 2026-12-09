@@ -6,7 +6,7 @@
 /*   By: achen <achen@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 12:49:49 by achen             #+#    #+#             */
-/*   Updated: 2026/12/08 16:39:39 by achen            ###   ########.fr       */
+/*   Updated: 2026/12/09 13:48:02 by achen            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,8 @@ static char	*check_type(const char *format, va_list args_p)
 		return (convert_chr(*format));
 	if (*format == 'c')
 		return (convert_chr(va_arg(args_p, int)));
+	if (*format == 's')
+		return (convert_str(va_arg(args_p, const char *)));
 	if (*format == 'p')
 		return (convert_ptr(va_arg(args_p, void *)));
 	if (*format == 'd' || *format == 'i')
@@ -28,6 +30,30 @@ static char	*check_type(const char *format, va_list args_p)
 	if (*format == 'x' || *format == 'X')
 		return (convert_hex(va_arg(args_p, unsigned int), *format));
 	return (0);
+}
+
+static int	put_all(char *str, t_flag *flag)
+{
+	
+}
+
+static int	arrange(char *format, t_flag *flag, va_list arg)
+{
+	int		len;
+	char	*str;
+
+	str = check_type(format, arg);
+	len = ft_strlen(str);
+	if (*format != 'd' || *format != 'i')
+	{
+		flag->space = 0;
+		flag->plus = 0;
+	}
+	if (*format != 'x' || *format != 'X')
+		flag->hashtag = 0;
+	if (*format == 'c')
+		flag->dot = 0;
+	return (put_all(str, flag));
 }
 
 int	ft_printf(const char *format, ...)
@@ -45,7 +71,7 @@ int	ft_printf(const char *format, ...)
 		if (*format == '%' && format + 1)
 		{
 			format += check_flag(format + 1, &flag);
-			count += put_all(&flag, args_p);
+			count += arrange(format, &flag, args_p);
 		}
 		else
 		{
@@ -60,7 +86,7 @@ int	ft_printf(const char *format, ...)
 /*
 int main()
 {
-	ft_printf("%c", 'a');
+	ft_printf("%.05s%", 'a');
 	return (0);
 }
 */
