@@ -42,7 +42,7 @@ static int	print_arg(char *str, t_flag *flag)
 	count += hashtag(flag->hashtag);
 	count += dot(flag->dot);
 	count += print_str(str);
-	count += back_zero(flag->zero);
+	count += zero(flag->zero);
 	return (count);
 }
 
@@ -65,6 +65,12 @@ static int	arrange(char *format, t_flag *flag, va_list arg)
 		flag->hashtag = 'X';
 	if (*format == 'c')
 		flag->dot = 0;
+	if (flag->minus != 0 || flag->dot != 0 || flag->zero != 0)
+	{
+		flag->minus -= len;
+		flag->dot -= len;
+		flag->zero -= len;
+	}
 	return (print_arg(str, flag));
 }
 
