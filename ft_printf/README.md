@@ -59,8 +59,9 @@ cc -Wall -Wextra -Werror project.c libftprintf.a
 
 Example:
 ```cc
-ft_printf("The %s have %d years old", name, age);
+ft_printf("The %s have %d years old.", name, age);
 ```
+`The Antonio have 25 years old.`
 ## Resources
 ### Documents
 - Manual of Linux.
