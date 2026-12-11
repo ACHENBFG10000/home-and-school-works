@@ -3,7 +3,7 @@
 # ft_printf
 
 ## Description
-**ft_printf** is project of the 42 Common Core on the Rank 01. This exercise have to recode the printf() and can use function from libft. All of object can compiles with flag `-Wall -Wextra -Werror`, using `cc`.
+`ft_printf` is a project from Rank 01 of the 42 Common Core. The goal of this exercise is to recode the `printf()` function, with the option to use functions from libft. All source files must compile with the flags `-Wall -Wextra -Werror` using `cc`.
 
 
 ## Instructions
@@ -11,9 +11,9 @@
 ### Features
 | Command       | Description |
 | :---- | :---- |
-| `make`        | Compiles the functions for to `.o` and creates `libftprintf.a` |
+| `make`        | Compiles the source files into .o object files and creates `libftprintf.a` |
 | `make clean`  | Removes all `.o` object files.|
-| `make fclean` | Removes all `.o` object files and `libftprintf.a` library. |
+| `make fclean` | Removes all `.o` object files and the `libftprintf.a` library. |
 | `make re`     | Runs `fclean` followed by `all` (`make`) |
 
 ### Steps to Use
@@ -31,7 +31,7 @@ Example:
 #include "../ft_printf/ft_printf.h"
 ```
 
-5. When compile your C project must write `libftprintf.a` back of your C programe.
+5. When compiling your C project, place `libftprintf`.a after your C source files.
 
 Example:
 ```sh
@@ -43,7 +43,7 @@ cc -Wall -Wextra -Werror project.c libftprintf.a
 
 | Type | Description | Return |
 | :---- | :---- | :---- |
-| `int ft_print(const char *format, ...);` | ft_printf accept the formats text and writes it to standard output. It takes a format string containing plain text and % placeholders (format specifiers) along with matching values to insert into those spots. | If  the given argument doesn't work for the given format (like when you try to convert a number like 3.141592 to an integer), printf prints  an error, to stderr. printf will then also return non-zero, but will still try to print as much as it can.
+| `int ft_printf(const char *format, ...);` | ft_printf accept the formats text and writes it to standard output. It takes a format string containing plain text and % placeholders (format specifiers) along with matching values to insert into those spots. | Return the total number of charectees printed (excludeding the null byte used to end out to strings). if an output error is encountered, a negative value (usually - 1) if returned.|
 
 | FORMAT SPECIFIERS | Description |
 | :---- | :---- |
@@ -59,9 +59,9 @@ cc -Wall -Wextra -Werror project.c libftprintf.a
 
 Example:
 ```cc
-ft_printf("The %s have %d years old.", name, age);
+ft_printf("%s is %d years old.", name, age);
 ```
-`The Antonio have 25 years old.`
+`Antonio is 25 years old.`
 ## Resources
 ### Documents
 - Manual of Linux.
