@@ -1,7 +1,8 @@
-NAME	:= l.a
+NAME	:= push_swap
+CC_FLAG	:= cc -Wall -Wextra -Werror
 RM_FLAG	:= rm -rf
 
-all: $(NAME)
+all: $(CC_FLAG) $(NAME)
 
 clean:
 	$(RM_FLAG)
