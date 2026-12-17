@@ -6,22 +6,22 @@
 /*   By: achen <achen@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 11:08:13 by achen             #+#    #+#             */
-/*   Updated: 2026/12/15 11:22:47 by achen            ###   ########.fr       */
+/*   Updated: 2026/12/17 11:33:41 by achen            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include <stdlib.h>
+
 unsigned int	check_mistakes(int *nbrs)
 {
-	unsigned int	i;
 	unsigned int	mistakes;
 
-	i = 0;
 	mistakes = 0;
-	while (nbrs[i + 1] != '\0')
+	while (nbrs != NULL)
 	{
-		if (nbrs[i] > nbrs[i + 1])
+		if (*nbrs > *(nbrs + 1))
 			mistakes += 1;
-		i += 1;
+		nbrs += 1;
 	}
 	return (mistakes);
 }
