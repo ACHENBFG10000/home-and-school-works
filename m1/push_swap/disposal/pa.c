@@ -3,11 +3,18 @@
 /*                                                        :::      ::::::::   */
 /*   pa.c                                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: achen <marvin@42.fr>                       +#+  +:+       +#+        */
+/*   By: achen <achen@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 15:47:01 by achen             #+#    #+#             */
-/*   Updated: 2026/12/18 15:47:01 by achen            ###   ########.fr       */
+/*   Updated: 2026/12/18 17:11:35 by achen            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "../push_swap.h"
 
+void	pa(int **stack_a, int **stack_b)
+{
+	write(1, "pa\n" ,3);
+	if (!stack_a)
+		return ;
+}

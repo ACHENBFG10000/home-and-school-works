@@ -6,7 +6,7 @@
 /*   By: achen <achen@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 13:50:53 by achen             #+#    #+#             */
-/*   Updated: 2026/12/18 14:01:48 by achen            ###   ########.fr       */
+/*   Updated: 2026/12/18 16:22:17 by achen            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,19 @@ static size_t	count_argc(char **argc)
 	return (count);
 }
 
+static void	stack_bzero(int **stack, size_t amount)
+{
+	unsigned int	i;
+
+	i = 0;
+	while (i < amount)
+	{
+		stack[i] = NULL;
+		i += 1;
+	}
+	return ;
+}
+
 int	**stack_space(char **argc)
 {
 	int		**stack;
@@ -34,6 +47,6 @@ int	**stack_space(char **argc)
 	stack = malloc(count * sizeof(int *));
 	if (!stack)
 		return (NULL);
-	ft_bzero(stack, count * sizeof(int *));
+	stack_bzero(stack, count);
 	return (stack);
 }
