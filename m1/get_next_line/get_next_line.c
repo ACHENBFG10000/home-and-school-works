@@ -10,4 +10,18 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include <unistd.h>
 
+char	*get_next_line(int fd)
+{
+	int		i;
+	char	*str;
+	char	*sub_str;
+
+	while ()
+	{
+		count = read(fd, substr, 100);
+
+	}
+	
+}
