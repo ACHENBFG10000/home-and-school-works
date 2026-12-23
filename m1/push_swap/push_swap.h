@@ -6,7 +6,7 @@
 /*   By: achen <achen@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 13:16:28 by achen             #+#    #+#             */
-/*   Updated: 2026/12/18 17:24:57 by achen            ###   ########.fr       */
+/*   Updated: 2026/12/21 19:07:44 by achen            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,11 @@
 
 #include "libft/libft.h"
 
-int		**stack_space(char **argc);
+typedef struct s_stack
+{
+	int				*arg;
+	struct s_stack	*next;
+	struct s_stack	*last;
+}		t_stact;
 
 #endif

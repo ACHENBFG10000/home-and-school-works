@@ -6,7 +6,7 @@
 /*   By: achen <achen@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 11:50:24 by achen             #+#    #+#             */
-/*   Updated: 2026/12/21 14:00:35 by achen            ###   ########.fr       */
+/*   Updated: 2026/12/21 16:31:58 by achen            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,6 @@ char	*get_next_line(int fd)
 		count = read(fd, sub_str, BUFFER_SIZE);
 		if (count == -1)
 			return (NULL);
-		str = ft_strjoin(str, sub_str);
 		if (!str)
 			return (NULL);
 	}
