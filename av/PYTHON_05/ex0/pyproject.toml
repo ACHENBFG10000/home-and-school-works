@@ -1,0 +1,6 @@
+[project]
+name = "loading"
+version ="0.1.0"
+description = "module 5 bis"
+requires-python = ">=3.10"
+dependencies = ["numpy", "pandas"]
