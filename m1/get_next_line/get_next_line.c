@@ -11,26 +11,14 @@
 /* ************************************************************************** */
 
 #include "get_next_line.h"
-#include <unistd.h>
-#include <stdlib.h>
 
 char	*get_next_line(int fd)
 {
-	int		line;
-	int		count;
-	char	*str;
-	char	*sub_str[64];
+	static char	*str_line;
+	char	*buf;
 
 	if (fd == -1)
 		return (NULL);
 	line = 0;
-	while (count > 0)
-	{
-		count = read(fd, sub_str, BUFFER_SIZE);
-		if (count == -1)
-			return (NULL);
-		if (!str)
-			return (NULL);
-	}
-	return (line);
+	return (str_line);
 }
